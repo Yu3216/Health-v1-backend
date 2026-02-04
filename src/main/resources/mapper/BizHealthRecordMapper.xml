@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.yu.health.mapper.BizHealthRecordMapper">
+
+    <resultMap id="BaseMap" type="com.yu.health.domain.BizHealthRecord"/>
+
+    <insert id="insert"
+            parameterType="com.yu.health.domain.BizHealthRecord"
+            useGeneratedKeys="true"
+            keyProperty="id">
+        insert into biz_health_record
+        (employee_id, indicator_type, indicator_value, unit, measure_time, remark, create_time)
+        values
+            (#{employeeId}, #{indicatorType}, #{indicatorValue}, #{unit},
+             #{measureTime}, #{remark}, now())
+    </insert>
+
+    <!-- 分页查询（只保留这一份） -->
+    <select id="listByEmployee" resultMap="BaseMap">
+        select *
+        from biz_health_record
+        where employee_id = #{empId}
+        order by measure_time desc, id desc
+            limit #{offset}, #{size}
+    </select>
+
+    <select id="countByEmployee" resultType="long">
+        select count(1)
+        from biz_health_record
+        where employee_id = #{empId}
+    </select>
+
+</mapper>

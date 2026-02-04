@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yu.health.mapper.BizEmployeeMapper">
+
+    <!-- 字段已在 yml 开了驼峰映射，可不写 resultMap。
+         若想显式写映射，用下方的 BaseMap -->
+    <resultMap id="BaseMap" type="com.yu.health.domain.BizEmployee">
+        <id     column="id"          property="id"/>
+        <result column="user_id"     property="userId"/>
+        <result column="emp_no"      property="empNo"/>
+        <result column="gender"      property="gender"/>
+        <result column="phone"       property="phone"/>
+        <result column="dept"        property="dept"/>
+        <result column="hire_date"   property="hireDate"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <select id="findByEmpNo" resultMap="BaseMap">
+        select * from biz_employee where emp_no = #{empNo} limit 1
+    </select>
+
+    <select id="findById" resultMap="BaseMap">
+        select * from biz_employee where id = #{id}
+    </select>
+
+</mapper>

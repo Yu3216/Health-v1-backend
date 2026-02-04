@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yu.health.mapper.BizIndicatorRuleMapper">
+    <resultMap id="BaseMap" type="com.yu.health.domain.BizIndicatorRule"/>
+
+    <!-- 当前没有年龄字段，先忽略年龄过滤；按性别精准优先，其次 ALL；再按阈值范围窄的优先 -->
+    <select id="findBestRule" resultMap="BaseMap">
+        select *
+        from biz_indicator_rule
+        where enabled = 1
+          and indicator_type = #{type}
+          and (sex_scope = #{gender} or sex_scope = 'ALL')
+        order by (sex_scope = #{gender}) desc,
+                 (high_value - low_value) asc,
+                 id asc
+            limit 1
+    </select>
+
+    <select id="listByType" resultMap="BaseMap">
+        select * from biz_indicator_rule
+        where indicator_type = #{type}
+        order by sex_scope, age_min_key, age_max_key
+    </select>
+</mapper>

@@ -1,0 +1,8 @@
+{
+  "employeeId": 1,
+  "indicatorType": "TEMP",
+  "indicatorValue": 38.5,
+  "unit": "°C",
+  "measureTime": "2026-01-12T15:50:00",
+  "remark": "发热"
+}

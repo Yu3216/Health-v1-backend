@@ -1,0 +1,41 @@
+server:
+  port: 8080
+  error:
+    include-message: always
+    include-binding-errors: always
+    include-stacktrace: on_param
+
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/health_ms?useSSL=false&allowPublicKeyRetrieval=true&useUnicode=true&characterEncoding=UTF-8&connectionTimeZone=Asia/Shanghai
+    username: root
+    password: 123456
+
+  data:
+    redis:
+      host: 127.0.0.1
+      port: 6379
+      timeout: 2s
+
+mybatis:
+  mapper-locations: classpath:/mapper/**/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+    # 如需在控制台打印 SQL（可选）
+    # log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+logging:
+  level:
+    com.yu.health.mapper: debug
+    # org.mybatis: debug  # 想更详细也可打开
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,mappings
+  # 如果本机没开 Redis，又不想看到健康检查告警，取消注释：
+  # health:
+  #   redis:
+  #     enabled: false
